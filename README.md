@@ -12,7 +12,7 @@ drive `AMICLOUD:`. The documentation is in German.*
 
 AmiCloud ist ein eigener Cloud-Speicher für den Amiga. Ein schlanker
 PHP-Server hält die Dateien, die Programme greifen über HTTPS darauf zu –
-auf dem Amiga (AmigaOS 3.x, bsdsocket + AmiSSL 5) ebenso wie auf dem PC
+auf dem Amiga (AmigaOS 3.x, bsdsocket + AmiSSL 6) ebenso wie auf dem PC
 (macOS, Linux, Windows). Auf dem Amiga erscheint die Cloud auf Wunsch als
 ganz normales Laufwerk `AMICLOUD:`, mit Protection-Bits, Dateikommentaren und
 Datumsangaben.

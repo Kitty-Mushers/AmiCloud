@@ -170,7 +170,7 @@ dem AmigaGuide-Handbuch <code>AmiCloud.guide</code>.</p>
 gemacht ist. Ein kleiner PHP-Server auf einem Linux-Rechner hält die
 Dateien, jeder Benutzer hat seinen eigenen Bereich. Alle Programme sprechen
 den Server ausschließlich über HTTPS an; auf dem Amiga übernehmen das
-<code>bsdsocket.library</code> und AmiSSL&nbsp;5, auf dem PC libcurl.</p>
+<code>bsdsocket.library</code> und AmiSSL&nbsp;6, auf dem PC libcurl.</p>
 
 <pre>┌────────────────────────┐   HTTPS   ┌──────────────────────────────┐
 │ amicloud, -shell,      │◄─────────►│ Apache + PHP                 │
@@ -202,7 +202,7 @@ Protection-Bits, Dateikommentare und das Änderungsdatum. Über
 <tr><th>Was</th><th>Wofür</th></tr>
 <tr><td>AmigaOS 3.x, 68020 oder besser</td><td>alle Amiga-Programme</td></tr>
 <tr><td>TCP/IP-Stack mit <code>bsdsocket.library</code> (Version 4 oder neuer), z.&nbsp;B. Roadshow, AmiTCP, Miami</td><td>alle Programme außer AmiCloudPrefs</td></tr>
-<tr><td>AmiSSL&nbsp;5 (<code>amisslmaster.library</code>) mit den CA-Zertifikaten der AmiSSL-Installation</td><td>alle Programme außer AmiCloudPrefs</td></tr>
+<tr><td>AmiSSL&nbsp;6 (<code>amisslmaster.library</code>) mit den CA-Zertifikaten der AmiSSL-Installation</td><td>alle Programme außer AmiCloudPrefs</td></tr>
 <tr><td>MUI 3.8 oder neuer (<code>muimaster.library</code> ab Version 19)</td><td>nur <code>amicloud-commander</code></td></tr>
 <tr><td>ein erreichbarer <a href="#server">AmiCloud-Server</a></td><td>alle Programme außer AmiCloudPrefs</td></tr>
 </table>
@@ -894,7 +894,7 @@ reserviert, siehe <a href="#fehlersuche">Fehlersuche</a>).</li>
 <table>
 <tr><th>Problem</th><th>Abhilfe</th></tr>
 <tr><td>„server URL required“, „username required“, „password required“</td><td>Konfiguration fehlt oder ist unvollständig: <code>ENV:amicloud.cfg</code> bzw. <code>~/.amicloudrc</code> prüfen, auf dem Amiga AmiCloudPrefs starten und <em>Speichern</em> wählen.</td></tr>
-<tr><td>„network initialisation failed“</td><td>TCP/IP-Stack läuft nicht (<code>bsdsocket.library</code> fehlt) oder AmiSSL&nbsp;5 ist nicht installiert. Mit <code>-v</code> zeigen <code>amicloud</code> und <code>amicloud-shell</code> auf dem Amiga, wo es scheitert.</td></tr>
+<tr><td>„network initialisation failed“</td><td>TCP/IP-Stack läuft nicht (<code>bsdsocket.library</code> fehlt) oder AmiSSL&nbsp;6 ist nicht installiert. Mit <code>-v</code> zeigen <code>amicloud</code> und <code>amicloud-shell</code> auf dem Amiga, wo es scheitert.</td></tr>
 <tr><td>Zertifikatsfehler</td><td>Uhrzeit des Amiga prüfen (ein falsches Datum macht Zertifikate ungültig) sowie die AmiSSL-Installation samt CA-Zertifikaten. Nur zum Testen: <code>-k</code> bzw. <code>verify_ssl=0</code>.</td></tr>
 <tr><td>Anmeldung abgelehnt (401)</td><td>Benutzername/Passwort prüfen – App-Passwort widerrufen oder Konto gesperrt? Serverseitig bei PHP-FPM <code>CGIPassAuth On</code> (<a href="#server">Kapitel 6</a>). <code>AMICLOUD:</code> meldet dann „Disk not validated“.</td></tr>
 <tr><td>„Zu viele Fehlversuche“ (429)</td><td>Nach 5 falschen Anmeldungen sperrt der Server 15&nbsp;Minuten. Meist hat ein anderes Gerät noch ein altes Passwort in <code>amicloud.cfg</code>.</td></tr>

@@ -48,10 +48,23 @@ Set achandler 0
 Echo ""
 Echo "AmiCloud-Installation (Version @VERSION@)"
 Echo "========================================="
-Echo "Benötigt: AmigaOS 3.x, TCP/IP-Stack (bsdsocket.library), AmiSSL 5.27,"
+Echo "Benötigt: AmigaOS 3.x, TCP/IP-Stack (bsdsocket.library), AmiSSL 6.2,"
 Echo "für den Commander zusätzlich MUI 3.8."
 Echo "Antworten mit y (ja) oder n (nein)."
 Echo ""
+
+If NOT EXISTS LIBS:amisslmaster.library
+  Echo "Hinweis: LIBS:amisslmaster.library nicht gefunden (AmiSSL 6.2,"
+  Echo "         Aminet util/libs/AmiSSL-v6-OS3.lha)."
+  Echo ""
+Else
+  Version >NIL: LIBS:amisslmaster.library 6 2 FILE
+  If WARN
+    Echo "Hinweis: Die installierte AmiSSL-Version ist älter als 6.2."
+    Echo "         Aminet util/libs/AmiSSL-v6-OS3.lha installieren."
+    Echo ""
+  EndIf
+EndIf
 
 ; ---- Kommandozeilenprogramme ---------------------------------------------
 Echo "Kommandozeilenprogramme: amicloud, amicloud-shell, amicloud-sync"

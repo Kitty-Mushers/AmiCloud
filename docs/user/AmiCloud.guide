@@ -90,7 +90,7 @@ Amiga:
   - AmigaOS 3.x, Prozessor 68020 oder besser
   - ein TCP/IP-Stack mit bsdsocket.library (Version 4 oder neuer),
     zum Beispiel Roadshow, AmiTCP oder Miami
-  - AmiSSL 5 (amisslmaster.library) mit den CA-Zertifikaten der
+  - AmiSSL 6 (amisslmaster.library) mit den CA-Zertifikaten der
     AmiSSL-Installation - ohne AmiSSL startet kein Netzwerkprogramm
   - MUI 3.8 oder neuer (muimaster.library ab Version 19), nur für
     amicloud-commander
@@ -921,7 +921,7 @@ FEHLERSUCHE
   prüfen oder AmiCloudPrefs starten und Speichern wählen.
 
 "network initialisation failed"
-  Der TCP/IP-Stack läuft nicht (bsdsocket.library fehlt) oder AmiSSL 5
+  Der TCP/IP-Stack läuft nicht (bsdsocket.library fehlt) oder AmiSSL 6
   ist nicht installiert. Mit -v zeigen amicloud und amicloud-shell,
   an welcher Stelle es scheitert.
 
